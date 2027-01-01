@@ -38,7 +38,7 @@ const STEPS = {
 
 function show(view) {
   for (const id of ["start", "working", "result"]) $(id).hidden = id !== view;
-  $("another").disabled = view === "working";
+  $("another").hidden = view !== "result";
   listPast();
 }
 
@@ -193,7 +193,7 @@ function row(i, query) {
   if (!query) li.append(...(current.heads[i] || []).map(h => make("h3", h)));
   else {
     li.className = "hit";
-    const go = make("button", "Read it in place", "link");
+    const go = make("button", "Read it in place", "text");
     go.type = "button";
     go.onclick = () => {
       $("find").value = "";
@@ -212,9 +212,7 @@ function turnTo(n) {
   const p = parts[n];
   $("tabs").hidden = parts.length < 2;
   [...$("tabs").children].forEach((t, i) => { t.ariaSelected = i === n; t.tabIndex = i === n ? 0 : -1; });
-  $("sheet").className = "sheet c" + n % 5;
   const tab = $("tabs").children[n];
-  $("tabs").scrollLeft = tab.offsetLeft - $("tabs").offsetLeft - 60;
   $("sheet").setAttribute("aria-labelledby", tab.id);
   $("parth").textContent = parts.length < 2 ? "Full transcript" : `${clock(p.start)} to ${clock(p.end)}`;
   $("origin").textContent = ORIGIN[current.transcript.origin] || "Transcribed on this computer, so some names and words may be wrong.";
@@ -239,7 +237,6 @@ function search() {
   view("transcript");
   const hits = current.transcript.blocks.flatMap((b, i) => b.text.toLowerCase().includes(q) ? [i] : []);
   $("tabs").hidden = $("prev").hidden = $("next").hidden = true;
-  $("sheet").className = "sheet";
   $("sheet").removeAttribute("aria-labelledby");
   $("parth").textContent = hits.length ? `Found in ${hits.length} ${hits.length === 1 ? "place" : "places"}` : "Not found";
   $("origin").hidden = hits.length > 0 && hits.length <= 100;
@@ -296,7 +293,7 @@ async function open_(id, notice) {
   }
   parts = cut(blocks);
   $("tabs").replaceChildren(...parts.map((p, i) => {
-    const b = make("button", clock(p.start), "c" + i % 5);
+    const b = make("button", clock(p.start));
     b.type = "button"; b.role = "tab"; b.id = "part-" + i;
     b.setAttribute("aria-controls", "sheet");
     b.onclick = () => turnTo(i);
@@ -380,29 +377,20 @@ async function listPast() {
   $("list").replaceChildren(...rows.map(r => {
     const li = make("li"), b = make("button");
     b.type = "button";
-    b.append(make("b", r.title), make("span", [r.duration && clock(r.duration), r.channel].filter(Boolean).join(", ")));
-    if (current?.id === r.id) b.setAttribute("aria-current", "page");
-    b.disabled = !$("working").hidden;
-    b.onclick = () => { if (narrow.matches) $("past").open = false; open_(r.id); };
+    b.append(make("b", r.title), make("span", r.duration ? clock(r.duration) : ""));
+    b.onclick = () => open_(r.id);
     li.append(b);
     return li;
   }));
-  $("nopast").hidden = rows.length > 0;
+  $("past").hidden = !rows.length;
 }
-const narrow = matchMedia("(max-width: 75rem)");
-narrow.onchange = () => { $("past").open = !narrow.matches; };
-narrow.onchange();
-
 function paintTheme() {
   const dark = document.documentElement.dataset.theme === "dark";
-  $("themename").textContent = dark ? "Light mode" : "Dark mode";
-  $("themeicon").setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  $("theme").textContent = dark ? "Light mode" : "Dark mode";
 }
 $("theme").onclick = () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.classList.add("swap"); // change every colour at once, without fading
   document.documentElement.dataset.theme = next;
-  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("swap")));
   localStorage.setItem("theme", next);
   paintTheme();
 };

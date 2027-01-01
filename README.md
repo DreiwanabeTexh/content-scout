@@ -56,4 +56,4 @@ uv run pytest
 uv run python -m app.cli "VIDEO_LINK" --mode different --language Taglish
 ```
 
-Python and FastAPI, plain HTML, CSS and JavaScript, [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper). MIT license. The fonts, Gabarito and Andika, use the SIL Open Font License. Design notes are in `DESIGN.md`.
+Python and FastAPI, plain HTML, CSS and JavaScript, [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper). MIT license. The font, Schibsted Grotesk, uses the SIL Open Font License. Design notes are in `DESIGN.md`.

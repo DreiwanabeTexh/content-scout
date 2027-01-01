@@ -1,0 +1,1 @@
+**Similar content.** Keep what made this video work: the kind of question it asks, the feeling it gives, or the audience it reaches. Change the subject, the examples, and the structure. Each idea should suit someone who enjoyed this video and wants something new, not the same thing again.

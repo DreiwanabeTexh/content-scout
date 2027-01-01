@@ -1,0 +1,27 @@
+[project]
+name = "content-scout"
+version = "0.1.0"
+description = "Turn any long video into ideas for your next one"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25.0",
+    "av<17",
+    "fastapi>=0.170.9",
+    "faster-whisper>=1.2.1",
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.5",
+    "uvicorn[standard]>=0.58.0",
+    "yt-dlp[default]>=2026.12.12",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

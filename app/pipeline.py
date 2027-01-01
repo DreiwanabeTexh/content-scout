@@ -14,12 +14,13 @@ def process(job_id: str, *, url: str | None = None, file: Path | None = None, fi
             cancelled=lambda: False) -> dict:
     """step(name) announces a stage; progress(0..1) reports movement inside it."""
     try:
-        segments, origin, language = [], "", ""
+        segments, origin, language, thumb = [], "", "", None
         if url:
             step("info")
             url = source.check_url(url)
             info = source.get_info(url)
             video = source.describe(info, url)
+            thumb = source.fetch_thumb([info.get("thumbnail")])
             if not listen:
                 step("captions")
                 for kind, lang, formats in source.pick_captions(info):
@@ -48,12 +49,15 @@ def process(job_id: str, *, url: str | None = None, file: Path | None = None, fi
             raise UserError("No speech was found in this video, so there is nothing to analyze.")
         minutes = max(video["duration"] / 60, 0.5)
         old = store.find(video["url"]) or {}
-        return store.save({
+        record = store.save({
             **({"id": old["id"]} if old else {}),
             "video": video,
             "transcript": {"blocks": blocks, "origin": origin, "language": language, "words": words,
                            "sparse": words / minutes < 25},
             "summary": old.get("summary"),
         })
+        if thumb:
+            store.thumb(record["id"]).write_bytes(thumb)
+        return record
     finally:
         source.clean_tmp(job_id)

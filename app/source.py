@@ -123,6 +123,39 @@ def describe(info: dict, url: str) -> dict:
     }
 
 
+def image_type(data: bytes) -> str | None:
+    if data[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+def fetch_thumb(urls: list) -> bytes | None:
+    """The first picture that downloads. A video without one is still fine, so nothing is raised."""
+    for url in filter(None, urls):
+        try:
+            with yt_dlp.YoutubeDL(_options()) as ydl:
+                data = ydl.urlopen(check_url(url)).read(5_000_000)
+        except Exception:
+            continue
+        if image_type(data):
+            return data
+    return None
+
+
+def find_thumb(url: str) -> bytes | None:
+    """The picture for a video saved before pictures were kept."""
+    if m := re.search(r"youtube\.com/watch\?v=([\w-]{11})", url):
+        return fetch_thumb([f"https://i.ytimg.com/vi/{m[1]}/{size}.jpg" for size in ("maxresdefault", "mqdefault")])
+    try:
+        return fetch_thumb([get_info(check_url(url)).get("thumbnail")])
+    except UserError:
+        return None
+
+
 def pick_captions(info: dict) -> list[tuple[str, str, list]]:
     """Caption tracks worth trying, best first: (kind, language, formats).
 

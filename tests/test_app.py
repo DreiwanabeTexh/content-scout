@@ -194,6 +194,27 @@ def test_history_file_and_delete():
     assert c.get(f"/api/videos/{r['id']}").status_code == 404
 
 
+def test_thumbnail_is_kept_served_and_deleted(monkeypatch):
+    setup_pipeline(monkeypatch, ("json3", JSON3))
+    monkeypatch.setattr(source, "fetch_thumb", lambda urls: b"\xff\xd8\xffpicture")
+    c, r = client(), pipeline.process("a", url="u")
+    got = c.get(f"/api/videos/{r['id']}/thumb")
+    assert got.headers["content-type"] == "image/jpeg" and got.content.endswith(b"picture")
+    c.delete(f"/api/videos/{r['id']}")
+    assert not store.thumb(r["id"]).exists()
+
+
+def test_old_video_looks_for_its_thumbnail_once(monkeypatch):
+    asked = []
+    monkeypatch.setattr(source, "find_thumb", lambda url: asked.append(url))
+    c, r = client(), record()
+    assert [c.get(f"/api/videos/{r['id']}/thumb").status_code for _ in "ab"] == [404, 404] and len(asked) == 1
+
+
+def test_only_pictures_are_accepted():
+    assert source.image_type(b"<svg onload=x>") is None and source.image_type(b"<html>") is None
+
+
 def test_summary_failure_keeps_the_video(monkeypatch):
     setup_pipeline(monkeypatch, ("json3", JSON3))
     monkeypatch.setattr(summary, "ENV", {"GEMINI_API_KEY": "a"})

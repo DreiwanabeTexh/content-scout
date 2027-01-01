@@ -10,30 +10,47 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<svg hidden>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></symbol>
+  <symbol id="i-open" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="mark" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M21.5 21.5 28 28M24 13.5a10.5 10.5 0 1 1-21 0 10.5 10.5 0 0 1 21 0z"/><path d="M11 9.2v8.6l7-4.3z"/></symbol>
+</svg>
+
 <header class="top">
-  <a href="#" id="home">Content Scout</a>
-  <button type="button" class="text" id="another">New video</button>
-  <button type="button" class="text" id="theme"></button>
+  <a href="#" id="home"><svg aria-hidden="true"><use href="#mark"/></svg>Content Scout</a>
+  <button type="button" id="another"><svg aria-hidden="true"><use href="#i-plus"/></svg>New video</button>
+  <button type="button" class="round" id="theme"><svg aria-hidden="true"><use id="themeicon" href="#i-sun"/></svg></button>
 </header>
 
 <main>
   <section id="start">
-    <h1><label for="url">Paste a video link</label></h1>
-    <form id="form">
-      <div class="paste">
-        <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…">
-        <button class="main" type="submit">Study video</button>
+    <div class="hero">
+      <div>
+        <h1>Find your next video idea</h1>
+        <form id="form">
+          <div class="paste">
+            <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Video link" placeholder="Paste a video link">
+            <button class="main" type="submit">Study video</button>
+          </div>
+          <p class="error" id="error" role="alert" hidden></p>
+          <input type="file" id="file" accept="video/*,audio/*,.mkv" hidden>
+          <details>
+            <summary>Options</summary>
+            <label class="check"><input type="checkbox" id="listen"> <span>Ignore captions and transcribe the sound. Slower, but helps when captions are poor.</span></label>
+            <label class="field">Speech model <select id="model"></select></label>
+            <label class="check" id="sumrow" hidden><input type="checkbox" id="summarize" checked> <span>Write a summary with <b id="provider"></b></span></label>
+          </details>
+          <button type="button" class="text" id="pick"><svg aria-hidden="true"><use href="#i-up"/></svg>Use a file instead</button>
+        </form>
       </div>
-      <p class="error" id="error" role="alert" hidden></p>
-      <p class="quiet">You get the transcript and a file that asks your AI for video ideas. You can also <button type="button" class="text" id="pick">choose a file</button>.</p>
-      <input type="file" id="file" accept="video/*,audio/*,.mkv" hidden>
-      <details>
-        <summary>Options</summary>
-        <label class="check"><input type="checkbox" id="listen"> <span>Ignore captions and transcribe the sound. Slower, but helps when captions are poor.</span></label>
-        <label class="field">Speech model <select id="model"></select></label>
-        <label class="check" id="sumrow" hidden><input type="checkbox" id="summarize" checked> <span>Write a summary with <b id="provider"></b></span></label>
-      </details>
-    </form>
+      <img class="art" src="art/study.svg" alt="" width="1024" height="768">
+    </div>
     <section id="past" hidden>
       <h2>Studied videos</h2>
       <ul id="list"></ul>
@@ -41,61 +58,70 @@
   </section>
 
   <section id="working" hidden>
+    <img class="art" src="art/wait.svg" alt="" width="1024" height="768">
     <div aria-live="polite">
       <h1 id="stepname">Starting</h1>
       <p class="quiet" id="stepnote"></p>
     </div>
     <progress id="bar" max="1" aria-labelledby="stepname"></progress>
-    <div class="row"><button type="button" id="cancel">Cancel</button><span class="quiet" id="percent"></span></div>
+    <p class="quiet" id="percent"></p>
+    <button type="button" id="cancel">Cancel</button>
   </section>
 
   <article id="result" hidden>
-    <h1 id="title"></h1>
-    <p class="quiet" id="meta"></p>
-    <p class="error" id="notice" role="status" hidden></p>
-
-    <form id="ideas" aria-label="Idea file">
-      <fieldset>
-        <legend>Ask your AI for</legend>
-        <label><input type="radio" name="mode" value="similar"> Similar content</label>
-        <label><input type="radio" name="mode" value="different"> A different perspective</label>
-        <label><input type="radio" name="mode" value="both" checked> Both</label>
-      </fieldset>
-      <div class="fields">
+    <div class="side">
+      <div class="thumb" id="cover"></div>
+      <h1 id="title"></h1>
+      <p class="quiet" id="meta"></p>
+      <p class="error" id="notice" role="status" hidden></p>
+      <form id="ideas" aria-label="Idea file">
+        <fieldset>
+          <legend>Ideas to ask for</legend>
+          <div class="choice">
+            <label><input type="radio" name="mode" value="similar"><span>Similar</span></label>
+            <label><input type="radio" name="mode" value="different"><span>Different</span></label>
+            <label><input type="radio" name="mode" value="both" checked><span>Both</span></label>
+          </div>
+        </fieldset>
         <label class="field">Your niche <input id="niche" maxlength="300" autocomplete="off" placeholder="AI drama"></label>
-        <label class="field">Target length <input id="length" maxlength="60" autocomplete="off" placeholder="1 hour"></label>
-        <label class="field">Answer in <select id="language"><option>English<option>Tagalog<option>Taglish</select></label>
-      </div>
-      <div class="row">
-        <button type="submit" class="main" id="download">Download idea file</button>
-        <button type="button" id="copy">Copy for AI</button>
-      </div>
-      <p class="quiet" id="said" role="status"></p>
-    </form>
-
-    <div class="bar">
-      <div class="views" role="tablist" aria-label="What to read">
-        <button type="button" role="tab" id="v-transcript" aria-controls="p-transcript">Transcript</button>
-        <button type="button" role="tab" id="v-summary" aria-controls="p-summary">Summary</button>
-      </div>
-      <input id="find" type="search" autocomplete="off" placeholder="Find in transcript" aria-label="Find in transcript">
+        <div class="pair">
+          <label class="field">Target length <input id="length" maxlength="60" autocomplete="off" placeholder="1 hour"></label>
+          <label class="field">Answer in <select id="language"><option>English<option>Tagalog<option>Taglish</select></label>
+        </div>
+        <div class="send">
+          <button type="submit" class="main" id="download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download idea file</button>
+          <button type="button" class="round" id="copy" aria-label="Copy for AI" title="Copy for AI"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+        <p class="quiet" id="said" role="status"></p>
+      </form>
     </div>
 
-    <section id="p-transcript" role="tabpanel" aria-labelledby="v-transcript">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Parts of the video, by start time"></div>
-      <div id="sheet" role="tabpanel" tabindex="-1">
-        <h2 id="parth"></h2>
-        <p class="quiet" id="origin"></p>
-        <ol id="transcript"></ol>
-        <nav class="row" aria-label="Parts"><button type="button" id="prev">Previous part</button><button type="button" id="next">Next part</button></nav>
+    <div class="reading">
+      <div class="bar">
+        <div class="views" role="tablist" aria-label="What to read">
+          <button type="button" role="tab" id="v-transcript" aria-controls="p-transcript">Transcript</button>
+          <button type="button" role="tab" id="v-summary" aria-controls="p-summary">Summary</button>
+        </div>
+        <label class="find"><svg aria-hidden="true"><use href="#i-find"/></svg><input id="find" type="search" autocomplete="off" placeholder="Find" aria-label="Find in transcript"></label>
       </div>
-    </section>
 
-    <section id="p-summary" role="tabpanel" aria-labelledby="v-summary" hidden>
-      <div id="summary"></div>
-      <button type="button" class="main" id="makesum" hidden></button>
-    </section>
-    <p class="quiet remove"><button type="button" class="text" id="remove">Remove this video from history</button></p>
+      <section id="p-transcript" role="tabpanel" aria-labelledby="v-transcript">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Parts of the video, by start time"></div>
+        <div id="sheet" role="tabpanel" tabindex="-1">
+          <h2 id="parth"></h2>
+          <p class="quiet" id="origin"></p>
+          <ol id="transcript"></ol>
+          <nav aria-label="Parts"><button type="button" id="prev">Previous part</button><button type="button" id="next">Next part</button></nav>
+        </div>
+      </section>
+
+      <section id="p-summary" role="tabpanel" aria-labelledby="v-summary" hidden>
+        <img class="art" id="nosum" src="art/read.svg" alt="" width="1024" height="768">
+        <div id="summary"></div>
+        <button type="button" class="main" id="makesum" hidden></button>
+      </section>
+      <p class="remove"><button type="button" class="text" id="remove">Remove this video from history</button></p>
+    </div>
   </article>
 </main>
 </body>

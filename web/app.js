@@ -275,6 +275,7 @@ async function open_(id, notice) {
   const facts = [v.channel, v.duration && clock(v.duration) + " long", v.published && "published " + v.published,
     t.words.toLocaleString() + " words"].filter(Boolean).join(", ");
   $("meta").replaceChildren(facts);
+  picture($("cover"), id, v.url);
   if (link(v)) {
     const a = make("a", "Open video");
     a.href = link(v); a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -308,6 +309,7 @@ async function open_(id, notice) {
     $("summary").replaceChildren(p);
   }
   $("makesum").hidden = !!r.summary || !config.provider;
+  $("nosum").hidden = !!r.summary;
   if (config.provider) $("makesum").textContent = "Write summary with " + config.provider.name;
   $("said").textContent = "";
   resetRemove();
@@ -372,12 +374,29 @@ $("remove").onclick = async () => {
   home();
 };
 
+/* A video's picture, or the app's mark when it has none (uploaded files). */
+function picture(box, id, linked) {
+  const ns = "http://www.w3.org/2000/svg", mark = document.createElementNS(ns, "svg"), use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#mark");
+  mark.setAttribute("aria-hidden", "true");
+  mark.append(use);
+  box.replaceChildren(mark);
+  if (!linked) return box;
+  const img = make("img");
+  img.alt = "";
+  img.onload = () => mark.replaceWith(img);
+  img.src = `/api/videos/${id}/thumb`;
+  return box;
+}
+
 async function listPast() {
   const rows = await json("/api/videos").catch(() => []);
   $("list").replaceChildren(...rows.map(r => {
     const li = make("li"), b = make("button");
     b.type = "button";
-    b.append(make("b", r.title), make("span", r.duration ? clock(r.duration) : ""));
+    const box = picture(make("div", null, "thumb"), r.id, r.linked);
+    if (r.duration) box.append(make("span", clock(r.duration)));
+    b.append(box, make("b", r.title), make("small", r.channel));
     b.onclick = () => open_(r.id);
     li.append(b);
     return li;
@@ -386,7 +405,8 @@ async function listPast() {
 }
 function paintTheme() {
   const dark = document.documentElement.dataset.theme === "dark";
-  $("theme").textContent = dark ? "Light mode" : "Dark mode";
+  $("theme").ariaLabel = $("theme").title = dark ? "Light mode" : "Dark mode";
+  $("themeicon").setAttribute("href", dark ? "#i-sun" : "#i-moon");
 }
 $("theme").onclick = () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

@@ -11,11 +11,11 @@ from urllib.parse import quote
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import idea_file, pipeline, store, summary
+from . import idea_file, pipeline, source, store, summary
 from .config import HOST, PORT, TMP, WEB, WHISPER_MODEL, WHISPER_MODELS, Cancelled, UserError
 
 log = logging.getLogger("uvicorn.error")
@@ -71,12 +71,12 @@ def public(job: dict) -> dict:
     return {k: v for k, v in job.items() if k != "stop"}
 
 
-def analyze(job: dict, summarize: bool, **source) -> str:
+def analyze(job: dict, summarize: bool, **given) -> str:
     def step(name):
         job.update(step=name, progress=None)
 
     record = pipeline.process(job["id"], step=step, progress=lambda p: job.update(progress=round(p, 3)),
-                              cancelled=job["stop"].is_set, **source)
+                              cancelled=job["stop"].is_set, **given)
     if summarize and not record["summary"] and summary.provider():
         step("summary")
         try:
@@ -158,6 +158,23 @@ def list_videos():
 @app.get("/api/videos/{video_id}")
 def get_video(video_id: str):
     return video(video_id)
+
+
+no_thumb = set()  # videos already checked since the app started
+
+
+@app.get("/api/videos/{video_id}/thumb")
+def get_thumb(video_id: str):
+    url = video(video_id)["video"]["url"]
+    path = store.thumb(video_id)
+    if not path.exists() and url and video_id not in no_thumb:
+        no_thumb.add(video_id)
+        if data := source.find_thumb(url):
+            path.write_bytes(data)
+    if not path.exists():
+        raise HTTPException(404, "This video has no picture.")
+    data = path.read_bytes()
+    return Response(data, media_type=source.image_type(data))
 
 
 @app.delete("/api/videos/{video_id}")

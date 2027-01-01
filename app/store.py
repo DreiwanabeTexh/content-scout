@@ -40,8 +40,14 @@ def find(url: str) -> dict | None:
     return None
 
 
+def thumb(video_id: str):
+    """Where this video's picture is kept."""
+    return _path(video_id).with_suffix(".thumb")
+
+
 def delete(video_id: str) -> None:
     _path(video_id).unlink(missing_ok=True)
+    thumb(video_id).unlink(missing_ok=True)
 
 
 def listing() -> list[dict]:
@@ -50,7 +56,8 @@ def listing() -> list[dict]:
         try:
             r = json.loads(p.read_text(encoding="utf-8"))
             rows.append({"id": r["id"], "saved": r["saved"], "title": r["video"]["title"],
-                         "channel": r["video"]["channel"], "duration": r["video"]["duration"]})
+                         "channel": r["video"]["channel"], "duration": r["video"]["duration"],
+                         "linked": bool(r["video"]["url"])})
         except (ValueError, KeyError):
             continue
     return sorted(rows, key=lambda r: r["saved"], reverse=True)
